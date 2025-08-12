@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Proposal</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: black;
+        overflow: hidden;
+        font-family: 'Arial', sans-serif;
+        color: white;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+    }
+
+    .content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 1;
+        transition: opacity 1s ease;
+    }
+
+    .message {
+        font-size: 2em;
+        color: #ffb6c1;
+        text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff69b4;
+    }
+
+    .hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* Starry Fade */
+    .starry-fade {
+        opacity: 0;
+        letter-spacing: 5px;
+        animation: starryFade 2.5s forwards;
+    }
+    @keyframes starryFade {
+        0% { opacity: 0; letter-spacing: 5px; }
+        100% { opacity: 1; letter-spacing: 0; }
+    }
+
+    /* Proposal */
+    .proposal-text {
+        font-size: 3em;
+        color: #ff4f81;
+        text-shadow: 0 0 30px #ff1f6d, 0 0 60px #ff1f6d, 0 0 100px #ff1f6d;
+        animation: glowPulse 2s infinite alternate, proposalEntrance 1s ease forwards;
+        opacity: 0;
+        transform: scale(0.8);
+        margin-bottom: 30px;
+    }
+    @keyframes glowPulse {
+        from { text-shadow: 0 0 20px #ff1f6d, 0 0 40px #ff1f6d; }
+        to { text-shadow: 0 0 40px #ff69b4, 0 0 80px #ff69b4; }
+    }
+    @keyframes proposalEntrance {
+        0% { opacity: 0; transform: scale(0.8); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Buttons */
+    .choice-btn {
+        padding: 15px 30px;
+        font-size: 1.2em;
+        margin: 10px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .yes-btn {
+        background-color: #ff4f81;
+        color: white;
+    }
+    .no-btn {
+        background-color: #555;
+        color: white;
+    }
+    .choice-btn:hover {
+        transform: scale(1.1);
+    }
+
+    /* Floating Hearts */
+    .heart {
+        position: fixed;
+        bottom: -50px;
+        font-size: 2em;
+        color: #ff4f81;
+        animation: floatUp 5s linear infinite;
+        opacity: 0.8;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 0.8; }
+        100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Yes animation */
+    .big-heart {
+        font-size: 5em;
+        animation: growHeart 2s ease forwards;
+        color: #ff1f6d;
+        text-shadow: 0 0 30px #ff69b4;
+    }
+    @keyframes growHeart {
+        0% { transform: scale(0); opacity: 0; }
+        50% { transform: scale(1.5); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    .thank-you {
+        font-size: 2em;
+        margin-top: 20px;
+        opacity: 0;
+        animation: fadeIn 2s ease forwards;
+        animation-delay: 2s;
+        color: #ffb6c1;
+        text-shadow: 0 0 20px #ff69b4;
+    }
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+
+    /* No screen */
+    .black-screen {
+        background: black;
+        width: 100vw;
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 999;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="content" id="page1">
+    <div class="message">For you Mehreen, a question from my heart</div>
+</div>
+
+<div class="content hidden" id="page2">
+    <div class="message">My life has changed for the better since I met you, and there are a few things that I would like to list about you which I love.</div>
+</div>
+
+<div class="content hidden" id="page3">
+    <div class="message">
+        1. <b>Begum Jaan</b> - You are my only one so of course you are special to me.<br>
+        2. <b>So Damn Beautiful</b> - I know I don't need to keep telling you this, but you are the finest woman I have ever known. You are beautiful both inside and outside ❤️.<br>
+        3. <b>So SO SO Kind</b> - No one has ever understood me like you have. How I feel talking with you can't be put into words.<br>
+        4. <b>Your Eyes</b> - Looking into them takes me to a whole new world.<br>
+        5. <b>There are so many more that if I start listing them all my website will crash</b> 😂
+    </div>
+</div>
+
+<div class="content hidden" id="page4">
+    <div class="message starry-fade">
+        And with each passing day, the more I talk to you,<br>
+        the more I find myself falling for you —<br>
+        deeper and deeper.
+    </div>
+</div>
+
+<div class="content hidden" id="page5">
+    <div class="message starry-fade">
+        So, I finally gather some courage to ask you this.....
+    </div>
+</div>
+
+<div class="content hidden" id="page6">
+    <div class="proposal-text">
+        Mehreen, will you be mine and allow me to be yours? <br>
+        Will you be my girlfriend? ❤️
+    </div>
+    <button class="choice-btn yes-btn" id="yesBtn">Yes ❤️</button>
+    <button class="choice-btn no-btn" id="noBtn">No 💔</button>
+</div>
+
+<!-- Yes Screen -->
+<div class="content hidden" id="yesScreen">
+    <div class="big-heart">❤️</div>
+    <div class="thank-you">Thank you for your love and trust. I will never break it ❤️</div>
+</div>
+
+<!-- No Screen -->
+<div class="black-screen hidden" id="noScreen"></div>
+
+<script>
+    // Starfield
+    const canvas = document.getElementById("stars");
+    const ctx = canvas.getContext("2d");
+
+    let w, h;
+    const stars = [];
+    const numStars = 400;
+
+    function init() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        stars.length = 0;
+        for (let i = 0; i < numStars; i++) {
+            stars.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                radius: Math.random() * 2.5,
+                alpha: Math.random(),
+                speed: Math.random() * 0.02
+            });
+        }
+    }
+
+    function drawStars() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "white";
+        stars.forEach(star => {
+            ctx.globalAlpha = star.alpha;
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+            ctx.fill();
+            star.alpha += star.speed;
+            if (star.alpha <= 0 || star.alpha >= 1) star.speed *= -1;
+        });
+        requestAnimationFrame(drawStars);
+    }
+
+    init();
+    drawStars();
+    window.addEventListener("resize", init);
+
+    // Floating Hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    // Page transitions
+    let currentPage = 1;
+    document.body.addEventListener("click", () => {
+        if (currentPage === 1) {
+            document.getElementById("page1").classList.add("hidden");
+            setTimeout(() => { document.getElementById("page2").classList.remove("hidden"); currentPage = 2; }, 1000);
+        } else if (currentPage === 2) {
+            document.getElementById("page2").classList.add("hidden");
+            setTimeout(() => { document.getElementById("page3").classList.remove("hidden"); currentPage = 3; }, 1000);
+        } else if (currentPage === 3) {
+            document.getElementById("page3").classList.add("hidden");
+            setTimeout(() => { document.getElementById("page4").classList.remove("hidden"); currentPage = 4; }, 1000);
+        } else if (currentPage === 4) {
+            document.getElementById("page4").classList.add("hidden");
+            setTimeout(() => { document.getElementById("page5").classList.remove("hidden"); currentPage = 5; }, 1000);
+        } else if (currentPage === 5) {
+            document.getElementById("page5").classList.add("hidden");
+            setTimeout(() => { 
+                document.getElementById("page6").classList.remove("hidden"); 
+                currentPage = 6;
+                setInterval(createHeart, 500);
+            }, 1000);
+        }
+    });
+
+    // Button actions
+    document.getElementById("yesBtn").addEventListener("click", () => {
+        document.getElementById("page6").classList.add("hidden");
+        setTimeout(() => {
+            document.getElementById("yesScreen").classList.remove("hidden");
+        }, 500);
+    });
+
+    document.getElementById("noBtn").addEventListener("click", () => {
+        document.getElementById("page6").classList.add("hidden");
+        setTimeout(() => {
+            document.getElementById("noScreen").classList.remove("hidden");
+        }, 500);
+    });
+</script>
+
+</body>
+</html>
